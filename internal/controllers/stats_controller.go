@@ -222,7 +222,7 @@ func (c *StatsController) timePeriodStatsCount(ctx *gin.Context, provider dbs.So
 		return
 	}
 
-	increment := strings.HasPrefix(ctx.GetHeader("User-Agent"), "github-camo")
+	increment := isGitHubCamo(ctx, userID)
 
 	statsCount, err := c.statsService.TimePeriodStatsCount(ctx, userID, increment, period)
 	if err != nil {
@@ -249,7 +249,7 @@ func (c *StatsController) statsCount(ctx *gin.Context, provider dbs.SocialProvid
 		return
 	}
 
-	increment := strings.HasPrefix(ctx.GetHeader("User-Agent"), "github-camo")
+	increment := isGitHubCamo(ctx, userID)
 
 	statsCount, err := c.statsService.StatsCount(ctx, userID, increment)
 	if err == sql.ErrNoRows {
@@ -284,7 +284,7 @@ func (c *StatsController) increment(ctx *gin.Context, provider dbs.SocialProvide
 		return
 	}
 
-	increment := strings.HasPrefix(ctx.GetHeader("User-Agent"), "github-camo")
+	increment := isGitHubCamo(ctx, userID)
 	if !increment {
 		return
 	}
@@ -358,4 +358,16 @@ func createBadge(subject string, count int64) ([]byte, error) {
 	}
 
 	return svg, nil
+}
+
+// isGitHubCamo reports whether the request comes from the GitHub image proxy (camo)
+// and logs its IP, grep the logs by the "github-camo ip=" prefix, see `make logs-camo-ip`.
+func isGitHubCamo(ctx *gin.Context, userID int64) bool {
+	if !strings.HasPrefix(ctx.GetHeader("User-Agent"), "github-camo") {
+		return false
+	}
+
+	log.Printf("github-camo ip=%s user_id=%d path=%s\n", ctx.ClientIP(), userID, ctx.Request.URL.Path)
+
+	return true
 }

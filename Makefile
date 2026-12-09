@@ -11,6 +11,14 @@ restart:
 logs:
 	docker logs go_u8views_app
 
+# IPs of GitHub camo requests, unique with counts: SINCE=24h make logs-camo-ip
+logs-camo-ip:
+	docker logs $(if $(SINCE),--since $(SINCE)) go_u8views_app 2>&1 | grep -o 'github-camo ip=[^ ]*' | sort | uniq -c | sort -rn
+
+# Raw log lines of GitHub camo requests: SINCE=1h make logs-camo-ip-raw
+logs-camo-ip-raw:
+	docker logs $(if $(SINCE),--since $(SINCE)) go_u8views_app 2>&1 | grep 'github-camo ip='
+
 pg:
 	docker exec -it go_u8views_postgres bash
 
