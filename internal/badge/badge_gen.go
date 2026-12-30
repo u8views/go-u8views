@@ -13,9 +13,10 @@ import (
 )
 
 type badge struct {
-	Subject string
-	Status  string
-	Bounds  bounds
+	Subject    string
+	Status     string
+	FontFamily string
+	Bounds     bounds
 }
 
 type bounds struct {
@@ -38,15 +39,16 @@ type badgeDrawer struct {
 	mutex *sync.Mutex
 }
 
-func (d *badgeDrawer) Render(subject, status string, w io.Writer) error {
+func (d *badgeDrawer) Render(subject, status, fontFamily string, w io.Writer) error {
 	d.mutex.Lock()
 	subjectDx := d.measureString(subject)
 	statusDx := d.measureString(status)
 	d.mutex.Unlock()
 
 	bdg := badge{
-		Subject: subject,
-		Status:  status,
+		Subject:    subject,
+		Status:     status,
+		FontFamily: FontFamily(fontFamily),
 		Bounds: bounds{
 			SubjectDx: subjectDx,
 			SubjectX:  subjectDx/2.0 + 1,
@@ -58,9 +60,9 @@ func (d *badgeDrawer) Render(subject, status string, w io.Writer) error {
 	return d.tmpl.Execute(w, bdg)
 }
 
-func (d *badgeDrawer) RenderBytes(subject, status string) ([]byte, error) {
+func (d *badgeDrawer) RenderBytes(subject, status, fontFamily string) ([]byte, error) {
 	buf := &bytes.Buffer{}
-	err := d.Render(subject, status, buf)
+	err := d.Render(subject, status, fontFamily, buf)
 	return buf.Bytes(), err
 }
 
@@ -79,7 +81,12 @@ func (d *badgeDrawer) measureString(s string) float64 {
 
 // RenderBytes renders a badge of the given color, with given subject and status to bytes.
 func RenderBytes(subject, status string) ([]byte, error) {
-	return drawer.RenderBytes(subject, status)
+	return drawer.RenderBytes(subject, status, "")
+}
+
+// RenderBytesWithFont renders a badge with an optional custom font prepended to DefaultFontFamily.
+func RenderBytesWithFont(subject, status, fontFamily string) ([]byte, error) {
+	return drawer.RenderBytes(subject, status, fontFamily)
 }
 
 const (

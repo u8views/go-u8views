@@ -14,7 +14,7 @@ var (
 	_ = qt422016.AcquireByteBuffer
 )
 
-func StreamBadge(qw422016 *qt422016.Writer, stats ProfileViewsStats) {
+func StreamBadge(qw422016 *qt422016.Writer, stats ProfileViewsStats, fontFamily string) {
 	qw422016.N().S(`
 <svg width="568" height="24" viewBox="0 0 568 24" fill="none" xmlns="http://www.w3.org/2000/svg">
   <g>
@@ -28,7 +28,9 @@ func StreamBadge(qw422016 *qt422016.Writer, stats ProfileViewsStats) {
     <g
       fill="#fff"
       text-anchor="middle"
-      font-family="DejaVu Sans,Verdana,Geneva,sans-serif"
+      font-family="`)
+	qw422016.E().S(fontFamily)
+	qw422016.N().S(`"
       font-size="14"
     >
       <text x="57.5" y="16">Views per day</text>
@@ -48,7 +50,9 @@ func StreamBadge(qw422016 *qt422016.Writer, stats ProfileViewsStats) {
     <g
       fill="#fff"
       text-anchor="middle"
-      font-family="DejaVu Sans,Verdana,Geneva,sans-serif"
+      font-family="`)
+	qw422016.E().S(fontFamily)
+	qw422016.N().S(`"
       font-size="14"
     >
       <text x="213" y="16">per week</text>
@@ -69,7 +73,9 @@ func StreamBadge(qw422016 *qt422016.Writer, stats ProfileViewsStats) {
     <g
       fill="#fff"
       text-anchor="middle"
-      font-family="DejaVu Sans,Verdana,Geneva,sans-serif"
+      font-family="`)
+	qw422016.E().S(fontFamily)
+	qw422016.N().S(`"
       font-size="14"
     >
       <text x="356" y="16">per month</text>
@@ -89,7 +95,9 @@ func StreamBadge(qw422016 *qt422016.Writer, stats ProfileViewsStats) {
     <g
       fill="#fff"
       text-anchor="middle"
-      font-family="DejaVu Sans,Verdana,Geneva,sans-serif"
+      font-family="`)
+	qw422016.E().S(fontFamily)
+	qw422016.N().S(`"
       font-size="14"
     >
       <text x="485" y="16">total</text>
@@ -102,15 +110,15 @@ func StreamBadge(qw422016 *qt422016.Writer, stats ProfileViewsStats) {
 `)
 }
 
-func WriteBadge(qq422016 qtio422016.Writer, stats ProfileViewsStats) {
+func WriteBadge(qq422016 qtio422016.Writer, stats ProfileViewsStats, fontFamily string) {
 	qw422016 := qt422016.AcquireWriter(qq422016)
-	StreamBadge(qw422016, stats)
+	StreamBadge(qw422016, stats, fontFamily)
 	qt422016.ReleaseWriter(qw422016)
 }
 
-func Badge(stats ProfileViewsStats) string {
+func Badge(stats ProfileViewsStats, fontFamily string) string {
 	qb422016 := qt422016.AcquireByteBuffer()
-	WriteBadge(qb422016, stats)
+	WriteBadge(qb422016, stats, fontFamily)
 	qs422016 := string(qb422016.B)
 	qt422016.ReleaseByteBuffer(qb422016)
 	return qs422016

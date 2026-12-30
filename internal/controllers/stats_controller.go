@@ -69,7 +69,7 @@ func (c *StatsController) DayCountBadge(ctx *gin.Context) {
 		return
 	}
 
-	c.renderImage(ctx, []byte(tmv2.DayBadge(statsCount)))
+	c.renderImage(ctx, []byte(tmv2.DayBadge(statsCount, badge.FontFamily(ctx.Query("font")))))
 }
 
 func (c *StatsController) WeekCountBadge(ctx *gin.Context) {
@@ -80,7 +80,7 @@ func (c *StatsController) WeekCountBadge(ctx *gin.Context) {
 		return
 	}
 
-	c.renderImage(ctx, []byte(tmv2.WeekBadge(statsCount)))
+	c.renderImage(ctx, []byte(tmv2.WeekBadge(statsCount, badge.FontFamily(ctx.Query("font")))))
 }
 
 func (c *StatsController) MonthCountBadge(ctx *gin.Context) {
@@ -91,7 +91,7 @@ func (c *StatsController) MonthCountBadge(ctx *gin.Context) {
 		return
 	}
 
-	c.renderImage(ctx, []byte(tmv2.MonthBadge(statsCount)))
+	c.renderImage(ctx, []byte(tmv2.MonthBadge(statsCount, badge.FontFamily(ctx.Query("font")))))
 }
 
 func (c *StatsController) TotalCountBadge(ctx *gin.Context) {
@@ -107,7 +107,7 @@ func (c *StatsController) TotalCountBadge(ctx *gin.Context) {
 		return
 	}
 
-	totalCountBadge, err := createBadge("Total views", statsCount.TotalCount)
+	totalCountBadge, err := createBadge("Total views", statsCount.TotalCount, ctx.Query("font"))
 	if err != nil {
 		log.Printf("Cannot generate badge %s\n", err)
 
@@ -134,7 +134,7 @@ func (c *StatsController) GitHubDayWeekMonthTotalCountBadge(ctx *gin.Context) {
 		return
 	}
 
-	c.renderImage(ctx, []byte(tmv2.Badge(statsCount)))
+	c.renderImage(ctx, []byte(tmv2.Badge(statsCount, badge.FontFamily(ctx.Query("font")))))
 }
 
 func (c *StatsController) Pixel(ctx *gin.Context) {
@@ -348,10 +348,11 @@ func (c *StatsController) renderImage(ctx *gin.Context, data []byte) {
 	ctx.Data(http.StatusOK, "image/svg+xml", data)
 }
 
-func createBadge(subject string, count int64) ([]byte, error) {
-	svg, err := badge.RenderBytes(
+func createBadge(subject string, count int64, font string) ([]byte, error) {
+	svg, err := badge.RenderBytesWithFont(
 		subject,
 		strconv.FormatInt(count, 10),
+		font,
 	)
 	if err != nil {
 		return nil, err
