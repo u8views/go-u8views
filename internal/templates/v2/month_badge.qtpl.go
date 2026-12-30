@@ -14,7 +14,7 @@ var (
 	_ = qt422016.AcquireByteBuffer
 )
 
-func StreamMonthBadge(qw422016 *qt422016.Writer, stats int64) {
+func StreamMonthBadge(qw422016 *qt422016.Writer, stats int64, fontFamily string) {
 	qw422016.N().S(`
 <svg width="568" height="24" viewBox="0 0 568 24" fill="none" xmlns="http://www.w3.org/2000/svg">
   <g>
@@ -28,7 +28,9 @@ func StreamMonthBadge(qw422016 *qt422016.Writer, stats int64) {
     <g
       fill="#fff"
       text-anchor="middle"
-      font-family="DejaVu Sans,Verdana,Geneva,sans-serif"
+      font-family="`)
+	qw422016.E().S(fontFamily)
+	qw422016.N().S(`"
       font-size="14"
     >
       <text x="57.5" y="16">Views per month</text>
@@ -41,15 +43,15 @@ func StreamMonthBadge(qw422016 *qt422016.Writer, stats int64) {
 `)
 }
 
-func WriteMonthBadge(qq422016 qtio422016.Writer, stats int64) {
+func WriteMonthBadge(qq422016 qtio422016.Writer, stats int64, fontFamily string) {
 	qw422016 := qt422016.AcquireWriter(qq422016)
-	StreamMonthBadge(qw422016, stats)
+	StreamMonthBadge(qw422016, stats, fontFamily)
 	qt422016.ReleaseWriter(qw422016)
 }
 
-func MonthBadge(stats int64) string {
+func MonthBadge(stats int64, fontFamily string) string {
 	qb422016 := qt422016.AcquireByteBuffer()
-	WriteMonthBadge(qb422016, stats)
+	WriteMonthBadge(qb422016, stats, fontFamily)
 	qs422016 := string(qb422016.B)
 	qt422016.ReleaseByteBuffer(qb422016)
 	return qs422016

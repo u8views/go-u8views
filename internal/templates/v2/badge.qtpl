@@ -1,4 +1,4 @@
-{% func Badge(stats ProfileViewsStats) %}
+{% func Badge(stats ProfileViewsStats, fontFamily string) %}
 <svg width="568" height="24" viewBox="0 0 568 24" fill="none" xmlns="http://www.w3.org/2000/svg">
   <g>
     <clipPath id="badge-day">
@@ -11,7 +11,7 @@
     <g
       fill="#fff"
       text-anchor="middle"
-      font-family="DejaVu Sans,Verdana,Geneva,sans-serif"
+      font-family="{%s fontFamily %}"
       font-size="14"
     >
       <text x="57.5" y="16">Views per day</text>
@@ -29,7 +29,7 @@
     <g
       fill="#fff"
       text-anchor="middle"
-      font-family="DejaVu Sans,Verdana,Geneva,sans-serif"
+      font-family="{%s fontFamily %}"
       font-size="14"
     >
       <text x="213" y="16">per week</text>
@@ -48,7 +48,7 @@
     <g
       fill="#fff"
       text-anchor="middle"
-      font-family="DejaVu Sans,Verdana,Geneva,sans-serif"
+      font-family="{%s fontFamily %}"
       font-size="14"
     >
       <text x="356" y="16">per month</text>
@@ -66,7 +66,7 @@
     <g
       fill="#fff"
       text-anchor="middle"
-      font-family="DejaVu Sans,Verdana,Geneva,sans-serif"
+      font-family="{%s fontFamily %}"
       font-size="14"
     >
       <text x="485" y="16">total</text>
