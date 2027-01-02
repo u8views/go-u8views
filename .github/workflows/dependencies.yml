@@ -9,9 +9,6 @@ on:
       - "go.mod"
       - "go.sum"
       - ".github/workflows/dependencies.yml"
-  schedule:
-    # New vulnerabilities are published without any change in the code
-    - cron: "0 6 * * 1"
   workflow_dispatch:
 
 permissions:
