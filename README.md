@@ -1,4 +1,15 @@
 # [u8views.com](https://u8views.com)
+
+> [!IMPORTANT]
+> **This is the first version of u8views, written in Go. It is no longer developed.**
+> On January 1, 2027 the project moved to Rust: **[u8views/u8views](https://github.com/u8views/u8views)**.
+>
+> - The badges in your README keep working, there is nothing to change.
+> - The profiles and their view history have moved too.
+> - Please open new issues and pull requests in [u8views/u8views](https://github.com/u8views/u8views/issues).
+>
+> Thank you to everyone who starred this repository and contributed to it.
+
 [![u8views profile views](https://u8views.com/api/v1/github/profiles/121827373/views/day-week-month-total-count.svg)](https://u8views.com/github/u8views)
 
 ### Profile views counter
